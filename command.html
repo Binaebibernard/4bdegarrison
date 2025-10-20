@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 Brigade - Command Chronicle</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .command-container {
+            padding: 30px;
+            min-height: calc(100vh - 150px);
+        }
+        
+        .command-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .command-header h2 {
+            color: gold;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: gold;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .command-card {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+        
+        .command-card::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -17px;
+            background-color: #00008B;
+            border: 4px solid gold;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .left {
+            left: 0;
+        }
+        
+        .right {
+            left: 50%;
+        }
+        
+        .left::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            right: 30px;
+            border: medium solid gold;
+            border-width: 10px 0 10px 10px;
+            border-color: transparent transparent transparent gold;
+        }
+        
+        .right::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            left: 30px;
+            border: medium solid gold;
+            border-width: 10px 10px 10px 0;
+            border-color: transparent gold transparent transparent;
+        }
+        
+        .right::after {
+            left: -16px;
+        }
+        
+        .command-content {
+            padding: 20px 30px;
+            background-color: rgba(0, 0, 139, 0.7);
+            position: relative;
+            border-radius: 6px;
+            border: 1px solid gold;
+        }
+        
+        .command-photo {
+            width: 120px;
+            height: 150px;
+            object-fit: cover;
+            float: left;
+            margin-right: 20px;
+            border: 2px solid gold;
+            border-radius: 4px;
+        }
+        
+        .command-info h3 {
+            color: gold;
+            margin-bottom: 10px;
+        }
+        
+        .command-info p {
+            margin-bottom: 5px;
+        }
+        
+        .command-period {
+            color: gold;
+            font-weight: bold;
+        }
+        
+        .command-bio {
+            clear: both;
+            padding-top: 15px;
+        }
+        
+        @media screen and (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .command-card {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .command-card::before {
+                left: 60px;
+                border: medium solid gold;
+                border-width: 10px 10px 10px 0;
+                border-color: transparent gold transparent transparent;
+            }
+            
+            .left::after, .right::after {
+                left: 15px;
+            }
+            
+            .right {
+                left: 0%;
+            }
+        }
+        
+        .search-filter {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .search-filter input, .search-filter select {
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid gold;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid gold;
+        }
+        
+        th {
+            background-color: rgba(0, 0, 139, 0.7);
+            color: gold;
+        }
+        
+        tr:hover {
+            background-color: rgba(255, 215, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo left-logo"></div>
+            <img src="images/service-logo.png" alt="Service Logo" class="service-logo">
+            </div>
+
+        </div>
+        <h1>4 Brigade - Command Chronicle</h1>
+        </div>
+
+            <div class="logo left-logo"></div>
+            <img src="images/unit-logo.png" alt="Unit Logo" class="unit-logo">
+            </div>
+    </header>
+
+    <div class="command-container">
+        <div class="command-header">
+            <h2>Chronicle of Command</h2>
+            <p>Historical record of commanders and their tenure</p>
+        </div>
+
+        <div class="search-filter">
+            <input type="text" id="search-command" placeholder="Search by name or army number">
+            <select id="filter-appointment">
+                <option value="">All Appointments</option>
+                <option value="Commander">Commander</option>
+                <option value="Garrison Commander">Garrison Commander</option>
+                <option value="Commanding Officer">Commanding Officer</option>
+            </select>
+            <select id="filter-status">
+                <option value="">All Status</option>
+                <option value="current">Current</option>
+                <option value="past">Past</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table id="command-table">
+                <thead>
+                    <tr>
+                        <th>Army No.</th>
+                        <th>Rank</th>
+                        <th>Name</th>
+                        <th>Appointment</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data will be loaded via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="timeline" id="timeline-view" style="display: none;">
+            <!-- Timeline will be generated by JavaScript -->
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <button id="toggle-view" class="btn">Switch to Timeline View</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025, 4 Brigade Nigerian Army. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/command.js"></script>
+</body>
+</html>

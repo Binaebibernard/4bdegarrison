@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 Brigade - View Personnel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .view-personnel-container {
+            padding: 30px;
+            min-height: calc(100vh - 150px);
+        }
+        
+        .search-filter {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .search-filter input, .search-filter select {
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid gold;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid gold;
+        }
+        
+        th {
+            background-color: rgba(0, 0, 139, 0.7);
+            color: gold;
+        }
+        
+        tr:hover {
+            background-color: rgba(255, 215, 0, 0.1);
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            color: gold;
+            cursor: pointer;
+            margin: 0 5px;
+        }
+        
+        .action-btn:hover {
+            color: white;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        
+        .pagination button {
+            background-color: gold;
+            color: black;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .pagination button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo left-logo"></div>
+            <img src="images/service-logo.png" alt="Service Logo" class="service-logo">
+            </div>
+
+        </div>
+        <h1>4 Brigade - View Personnel</h1>
+        </div>
+
+            <div class="logo left-logo"></div>
+            <img src="images/unit-logo.png" alt="Unit Logo" class="unit-logo">
+            </div>
+    </header>
+
+    <div class="view-personnel-container">
+        <div class="search-filter">
+            <input type="text" id="search-personnel" placeholder="Search by name or army number">
+            <select id="filter-rank">
+                <option value="">All Ranks</option>
+                <option value="Gen">Gen</option>
+                <option value="Lt Gen">Lt Gen</option>
+                <option value="Maj Gen">Maj Gen</option>
+                <option value="Brig Gen">Brig Gen</option>
+                <option value="Col">Col</option>
+                <option value="Lt Col">Lt Col</option>
+                <option value="Maj">Maj</option>
+                <option value="Capt">Capt</option>
+                <option value="Lt">Lt</option>
+                <option value="2Lt">2Lt</option>
+                <option value="AWO">AWO</option>
+                <option value="MWO">MWO</option>
+                <option value="WO">WO</option>
+                <option value="SSgt">SSgt</option>
+                <option value="Sgt">Sgt</option>
+                <option value="Cpl">Cpl</option>
+                <option value="LCpl">LCpl</option>
+                <option value="Pte">Pte</option>
+            </select>
+            <select id="filter-corps">
+                <option value="">All Corps</option>
+                <option value="Infantry">Infantry</option>
+                <option value="Armour">Armour</option>
+                <option value="Artillery">Artillery</option>
+                <option value="Engineers">Engineers</option>
+                <option value="Signal">Signal</option>
+                <option value="Intelligent">Intelligent</option>
+                <option value="Supply and Transport">Supply and Transport</option>
+                <option value="Medical">Medical</option>
+                <option value="Ordinance">Ordinance</option>
+                <option value="Electrical and Mechanical Engineering">Electrical and Mechanical Engineering</option>
+                <option value="Military Police">Military Police</option>
+                <option value="Education">Education</option>
+                <option value="Finance">Finance</option>
+                <option value="Directorate of Physical Training">Directorate of Physical Training</option>
+                <option value="Band">Band</option>
+                <option value="Chaplain Service Roman Catholic">Chaplain Service Roman Catholic</option>
+                <option value="Chaplain Service Protestant">Chaplain Service Protestant</option>
+                <option value="Islamic Affairs">Islamic Affairs</option>
+                <option value="Directorate of Army Public Relations">Directorate of Army Public Relations</option>
+                <option value="Directorate of Legal Services Army">Directorate of Legal Services Army</option>
+                <option value="Army Aviation">Army Aviation</option>
+                <option value="Nigerian Army Women Corps">Nigerian Army Women Corps</option>
+            </select>
+            <select id="filter-unit">
+                <option value="">All Units</option>
+                <option value="HQ 4 Bde">HQ 4 Bde</option>
+                <option value="4 Bde Gar">4 Bde Gar</option>
+                <option value="521 Bde Sig">521 Bde Sig</option>
+                <option value="4 MIR">4 MIR</option>
+                <option value="4 BMC">4 BMC</option>
+                <option value="1021 Bde WKSP">1021 Bde WKSP</option>
+                <option value="4 BMG">4 BMG</option>
+                <option value="721 ST Bn">721 ST Bn</option>
+                <option value="4 BOS">4 BOS</option>
+                <option value="4 Bde Prov Coy">4 Bde Prov Coy</option>
+                <option value="4 Bde Edn">4 Bde Edn</option>
+                <option value="4 Bde Fin">4 Bde Fin</option>
+                <option value="4 Bde PT">4 Bde PT</option>
+                <option value="4 Bde Band">4 Bde Band</option>
+                <option value="4 Bde Chap RC">4 Bde Chap RC</option>
+                <option value="4 Bde Chap P">4 Bde Chap P</option>
+                <option value="4 Bde IA">4 Bde IA</option>
+                <option value="4 Bde APR">4 Bde APR</option>
+                <option value="4 Bde LS">4 Bde LS</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table id="personnel-table">
+                <thead>
+                    <tr>
+                        <th>Army No.</th>
+                        <th>Rank</th>
+                        <th>Name</th>
+                        <th>Corps</th>
+                        <th>Unit</th>
+                        <th>Deployment</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data will be loaded via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <button id="prev-page" disabled>Previous</button>
+            <span id="page-info">Page 1 of 1</span>
+            <button id="next-page" disabled>Next</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025, 4 Brigade Nigerian Army. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/view-personnel.js"></script>
+</body>
+</html>

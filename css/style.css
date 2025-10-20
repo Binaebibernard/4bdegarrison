@@ -1,0 +1,188 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #00008B, #000000);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-bottom: 2px solid gold;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.service-logo, .unit-logo {
+    height: 80px;
+    margin: 0 10px;
+}
+
+h1 {
+    text-align: center;
+    flex-grow: 1;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.front-page {
+    padding: 30px;
+    flex-grow: 1;
+}
+
+.commanders-container {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 50px;
+}
+
+.commander {
+    width: 45%;
+    text-align: center;
+    background-color: rgba(0, 0, 139, 0.5);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.commander img {
+    width: 200px;
+    height: 250px;
+    object-fit: cover;
+    border: 2px solid gold;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.commander h3 {
+    margin-bottom: 15px;
+    color: gold;
+}
+
+.bio {
+    text-align: left;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+}
+
+.login-options {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+}
+
+.login-box {
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s;
+    width: 200px;
+}
+
+.login-box:hover {
+    transform: scale(1.05);
+}
+
+.login-box img {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 10px;
+}
+
+.login-box h3 {
+    color: gold;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-top: 1px solid gold;
+}
+
+/* Modal Styles */
+.login-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #00008B, #000000);
+    margin: 10% auto;
+    padding: 30px;
+    border: 1px solid gold;
+    border-radius: 10px;
+    width: 400px;
+    max-width: 90%;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    color: rgb(6, 6, 6);
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: gold;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: gold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid gold;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+button[type="submit"] {
+    background-color: gold;
+    color: black;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover {
+    background-color: #ffd700;
+}

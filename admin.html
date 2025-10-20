@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 Brigade - Admin Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-container {
+            display: flex;
+            min-height: calc(100vh - 150px);
+        }
+        
+        .sidebar {
+            width: 250px;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-right: 1px solid gold;
+        }
+        
+        .sidebar ul {
+            list-style-type: none;
+        }
+        
+        .sidebar li {
+            margin-bottom: 15px;
+        }
+        
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .sidebar a:hover {
+            background-color: rgba(255, 215, 0, 0.3);
+            color: gold;
+        }
+        
+        .sidebar a.active {
+            background-color: gold;
+            color: black;
+            font-weight: bold;
+        }
+        
+        .main-content {
+            flex-grow: 1;
+            padding: 30px;
+        }
+        
+        .form-section {
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: gold;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid gold;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: rgb(12, 12, 12);
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+        }
+        
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .btn {
+            background-color: gold;
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #ffd700;
+        }
+        
+        .passport-preview {
+            width: 150px;
+            height: 180px;
+            object-fit: cover;
+            border: 1px solid gold;
+            display: block;
+            margin-top: 10px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid gold;
+        }
+        
+        th {
+            background-color: rgba(0, 0, 139, 0.7);
+            color: gold;
+        }
+        
+        tr:hover {
+            background-color: rgba(255, 215, 0, 0.1);
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            color: gold;
+            cursor: pointer;
+            margin: 0 5px;
+        }
+        
+        .action-btn:hover {
+            color: white;
+        }
+        
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background-color: rgba(0, 0, 139, 0.5);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+        }
+        
+        .card h3 {
+            color: gold;
+            margin-bottom: 10px;
+        }
+        
+        .card p {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .chart-container {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo left-logo"></div>
+            <img src="images/service-logo.png" alt="Service Logo" class="service-logo">
+            </div>
+
+        </div>
+        <h1>4 Brigade - Admin Portal</h1>
+        </div>
+
+            <div class="logo left-logo"></div>
+            <img src="images/unit-logo.png" alt="Unit Logo" class="unit-logo">
+            </div>
+    </header>
+
+    <div class="admin-container">
+        <div class="sidebar">
+            <ul>
+                <li><a href="#" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+                <li><a href="#" class="nav-link" data-section="register-personnel">Register Personnel</a></li>
+                <li><a href="#" class="nav-link" data-section="view-personnel">View Personnel</a></li>
+                <li><a href="#" class="nav-link" data-section="register-command">Register Command</a></li>
+                <li><a href="#" class="nav-link" data-section="chronicle-command">Chronicle of Command</a></li>
+                <li><a href="#" class="nav-link" id="logout">Logout</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section active" id="dashboard">
+                <h2>Dashboard</h2>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <h3>Total Personnel</h3>
+                        <p id="total-personnel">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Officers</h3>
+                        <p id="total-officers">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Soldiers</h3>
+                        <p id="total-soldiers">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Current Commanders</h3>
+                        <p id="total-commanders">0</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3>Personnel by Corps</h3>
+                    <canvas id="corpsChart" height="300"></canvas>
+                </div>
+
+                <div>
+                    <button class="btn" id="export-excel">Export All Data to Excel</button>
+                </div>
+            </div>
+
+            <div class="form-section" id="register-personnel">
+                <h2>Register New Personnel</h2>
+                <form id="personnel-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="army-number">Army Number</label>
+                            <input type="text" id="army-number" name="army-number" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="rank">Rank</label>
+                            <select id="rank" name="rank" required>
+                                <option value="">Select Rank</option>
+                                <option value="Gen">Gen</option>
+                                <option value="Lt Gen">Lt Gen</option>
+                                <option value="Maj Gen">Maj Gen</option>
+                                <option value="Brig Gen">Brig Gen</option>
+                                <option value="Col">Col</option>
+                                <option value="Lt Col">Lt Col</option>
+                                <option value="Maj">Maj</option>
+                                <option value="Capt">Capt</option>
+                                <option value="Lt">Lt</option>
+                                <option value="2Lt">2Lt</option>
+                                <option value="AWO">AWO</option>
+                                <option value="MWO">MWO</option>
+                                <option value="WO">WO</option>
+                                <option value="SSgt">SSgt</option>
+                                <option value="Sgt">Sgt</option>
+                                <option value="Cpl">Cpl</option>
+                                <option value="LCpl">LCpl</option>
+                                <option value="Pte">Pte</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="first-name">First Name</label>
+                            <input type="text" id="first-name" name="first-name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="middle-name">Middle Name</label>
+                            <input type="text" id="middle-name" name="middle-name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="last-name">Last Name</label>
+                            <input type="text" id="last-name" name="last-name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="passport">Passport Photograph</label>
+                            <input type="file" id="passport" name="passport" accept="image/*" required>
+                            <img id="passport-preview" class="passport-preview" style="display: none;">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="enlistment-type">Type of Enlistment</label>
+                            <select id="enlistment-type" name="enlistment-type" required>
+                                <option value="">Select Type</option>
+                                <option value="Regular Course">Regular Course</option>
+                                <option value="Short Service Course">Short Service Course</option>
+                                <option value="Direct Short Service Course">Direct Short Service Course</option>
+                                <option value="Regular Recruit Intake">Regular Recruit Intake</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="course-intake">Course/Intake</label>
+                            <input type="text" id="course-intake" name="course-intake" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob" name="dob" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="nin">National Identification Number</label>
+                            <input type="text" id="nin" name="nin" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="genotype">Genotype</label>
+                            <select id="genotype" name="genotype" required>
+                                <option value="">Select Genotype</option>
+                                <option value="AA">AA</option>
+                                <option value="AS">AS</option>
+                                <option value="SS">SS</option>
+                                <option value="AC">AC</option>
+                                <option value="SC">SC</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="blood-group">Blood Group</label>
+                            <select id="blood-group" name="blood-group" required>
+                                <option value="">Select Blood Group</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="enlistment-date">Date of Enlistment</label>
+                            <input type="date" id="enlistment-date" name="enlistment-date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="last-promotion-date">Date of Last Promotion</label>
+                            <input type="date" id="last-promotion-date" name="last-promotion-date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="tos-date">Date TOS</label>
+                            <input type="date" id="tos-date" name="tos-date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="trade-classification">Trade Classification</label>
+                            <input type="text" id="trade-classification" name="trade-classification" required>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="courses-attended">Courses Attended</label>
+                            <div id="courses-container">
+                                <div class="course-item">
+                                    <input type="text" name="courses-attended[]" class="course-input">
+                                    <button type="button" class="remove-course">Remove</button>
+                                </div>
+                            </div>
+                            <button type="button" id="add-course" class="btn">Add Course</button>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="education-qualification">Educational Qualification</label>
+                            <input type="text" id="education-qualification" name="education-qualification" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="corps">Corps</label>
+                            <select id="corps" name="corps" required>
+                                <option value="">Select Corps</option>
+                                <option value="Infantry">Infantry</option>
+                                <option value="Armour">Armour</option>
+                                <option value="Artillery">Artillery</option>
+                                <option value="Engineers">Engineers</option>
+                                <option value="Signal">Signal</option>
+                                <option value="Intelligent">Intelligent</option>
+                                <option value="Supply and Transport">Supply and Transport</option>
+                                <option value="Medical">Medical</option>
+                                <option value="Ordinance">Ordinance</option>
+                                <option value="Electrical and Mechanical Engineering">Electrical and Mechanical Engineering</option>
+                                <option value="Military Police">Military Police</option>
+                                <option value="Education">Education</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Directorate of Physical Training">Directorate of Physical Training</option>
+                                <option value="Band">Band</option>
+                                <option value="Chaplain Service Roman Catholic">Chaplain Service Roman Catholic</option>
+                                <option value="Chaplain Service Protestant">Chaplain Service Protestant</option>
+                                <option value="Islamic Affairs">Islamic Affairs</option>
+                                <option value="Directorate of Army Public Relations">Directorate of Army Public Relations</option>
+                                <option value="Directorate of Legal Services Army">Directorate of Legal Services Army</option>
+                                <option value="Army Aviation">Army Aviation</option>
+                                <option value="Nigerian Army Women Corps">Nigerian Army Women Corps</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="current-unit">Current Unit</label>
+                            <select id="current-unit" name="current-unit" required>
+                                <option value="">Select Unit</option>
+                                <option value="HQ 4 Bde">HQ 4 Bde</option>
+                                <option value="4 Bde Gar">4 Bde Gar</option>
+                                <option value="521 Bde Sig">521 Bde Sig</option>
+                                <option value="4 MIR">4 MIR</option>
+                                <option value="4 BMC">4 BMC</option>
+                                <option value="1021 Bde WKSP">1021 Bde WKSP</option>
+                                <option value="4 BMG">4 BMG</option>
+                                <option value="721 ST Bn">721 ST Bn</option>
+                                <option value="4 BOS">4 BOS</option>
+                                <option value="4 Bde Prov Coy">4 Bde Prov Coy</option>
+                                <option value="4 Bde Edn">4 Bde Edn</option>
+                                <option value="4 Bde Fin">4 Bde Fin</option>
+                                <option value="4 Bde PT">4 Bde PT</option>
+                                <option value="4 Bde Band">4 Bde Band</option>
+                                <option value="4 Bde Chap RC">4 Bde Chap RC</option>
+                                <option value="4 Bde Chap P">4 Bde Chap P</option>
+                                <option value="4 Bde IA">4 Bde IA</option>
+                                <option value="4 Bde APR">4 Bde APR</option>
+                                <option value="4 Bde LS">4 Bde LS</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="last-units">Last 3 Units Served</label>
+                            <textarea id="last-units" name="last-units" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="how-deployed">How Deployed</label>
+                            <select id="how-deployed" name="how-deployed" required>
+                                <option value="">Select Deployment</option>
+                                <option value="Commander">Commander</option>
+                                <option value="Garrison Commander">Garrison Commander</option>
+                                <option value="Commanding Officer">Commanding Officer</option>
+                                <option value="Ag Commanding Officer">Ag Commanding Officer</option>
+                                <option value="Officer Commanding Defence Coy">Officer Commanding Defence Coy</option>
+                                <option value="Officer Commanding">Officer Commanding</option>
+                                <option value="Company 2iC">Company 2iC</option>
+                                <option value="Platoon Commander">Platoon Commander</option>
+                                <option value="Adjutant">Adjutant</option>
+                                <option value="Admin Officer">Admin Officer</option>
+                                <option value="Defence Company">Defence Company</option>
+                                <option value="RSM">RSM</option>
+                                <option value="Chief Clerk">Chief Clerk</option>
+                                <option value="QM Platoon">QM Platoon</option>
+                                <option value="Orderly Room">Orderly Room</option>
+                                <option value="Soldiers' Club">Soldiers' Club</option>
+                                <option value="Reverend Father">Reverend Father</option>
+                                <option value="Vicar">Vicar</option>
+                                <option value="Imam">Imam</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="current-deployment">Current Deployment</label>
+                            <select id="current-deployment" name="current-deployment" required>
+                                <option value="">Select Deployment</option>
+                                <option value="Commander">Commander</option>
+                                <option value="Garrison Commander">Garrison Commander</option>
+                                <option value="Commanding Officer">Commanding Officer</option>
+                                <option value="Ag Commanding Officer">Ag Commanding Officer</option>
+                                <option value="OC Defence Company">OC Defence Company</option>
+                                <option value="Admin Officer">Admin Officer</option>
+                                <option value="Adjutant">Adjutant</option>
+                                <option value="RSM">RSM</option>
+                                <option value="Chief Clerk">Chief Clerk</option>
+                                <option value="Quarter Master">Quarter Master</option>
+                                <option value="Asst Chief Clerk">Asst Chief Clerk</option>
+                                <option value="Commander PA">Commander PA</option>
+                                <option value="Clerk">Clerk</option>
+                                <option value="Escort">Escort</option>
+                                <option value="IS Duty">IS Duty</option>
+                                <option value="Office Assistant">Office Assistant</option>
+                                <option value="Bar Attendant">Bar Attendant</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone-number">Phone Number</label>
+                            <input type="tel" id="phone-number" name="phone-number" required>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="operations-attended">Operations Attended</label>
+                            <textarea id="operations-attended" name="operations-attended"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="first-nok-name">First Next of Kin Name</label>
+                            <input type="text" id="first-nok-name" name="first-nok-name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="first-nok-relationship">First Next of Kin Relationship</label>
+                            <input type="text" id="first-nok-relationship" name="first-nok-relationship" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="first-nok-phone">First Next of Kin Phone Number</label>
+                            <input type="tel" id="first-nok-phone" name="first-nok-phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="second-nok-name">Second Next of Kin Name</label>
+                            <input type="text" id="second-nok-name" name="second-nok-name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="second-nok-relationship">Second Next of Kin Relationship</label>
+                            <input type="text" id="second-nok-relationship" name="second-nok-relationship" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="second-nok-phone">Second Next of Kin Phone Number</label>
+                            <input type="tel" id="second-nok-phone" name="second-nok-phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="marital-status">Marital Status</label>
+                            <select id="marital-status" name="marital-status" required>
+                                <option value="">Select Status</option>
+                                <option value="Single">Single</option>
+                                <option value="Married">Married</option>
+                                <option value="Divorced">Divorced</option>
+                                <option value="Widowed">Widowed</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="religion">Religion</label>
+                            <select id="religion" name="religion" required>
+                                <option value="">Select Religion</option>
+                                <option value="Christianity">Christianity</option>
+                                <option value="Islam">Islam</option>
+                                <option value="Traditional">Traditional</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="state-origin">State of Origin</label>
+                            <input type="text" id="state-origin" name="state-origin" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lga">Local Government Area (LGA)</label>
+                            <input type="text" id="lga" name="lga" required>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label>Deployment History</label>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Unit</th>
+                                        <th>Position</th>
+                                        <th>From</th>
+                                        <th>To</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="deployment-history">
+                                    <tr>
+                                        <td><input type="text" name="deployment-unit[]"></td>
+                                        <td><input type="text" name="deployment-position[]"></td>
+                                        <td><input type="date" name="deployment-from[]"></td>
+                                        <td><input type="date" name="deployment-to[]"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <button type="button" id="add-deployment" class="btn">Add Deployment</button>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label>Leave/Passes History</label>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>From</th>
+                                        <th>To</th>
+                                        <th>Days</th>
+                                        <th>Location</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="leave-history">
+                                    <tr>
+                                        <td><input type="text" name="leave-type[]"></td>
+                                        <td><input type="date" name="leave-from[]"></td>
+                                        <td><input type="date" name="leave-to[]"></td>
+                                        <td><input type="number" name="leave-days[]"></td>
+                                        <td><input type="text" name="leave-location[]"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <button type="button" id="add-leave" class="btn">Add Leave</button>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="password">Set Password</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn">Register Personnel</button>
+                </form>
+            </div>
+
+            <div class="form-section" id="view-personnel">
+                <h2>View All Personnel</h2>
+                <div class="search-filter">
+                    <input type="text" id="search-personnel" placeholder="Search by name or army number">
+                    <select id="filter-corps">
+                        <option value="">All Corps</option>
+                        <option value="Infantry">Infantry</option>
+                        <option value="Armour">Armour</option>
+                        <!-- Other corps options -->
+                    </select>
+                    <select id="filter-rank">
+                        <option value="">All Ranks</option>
+                        <option value="Gen">Gen</option>
+                        <option value="Lt Gen">Lt Gen</option>
+                        <option value="Maj Gen">Maj Gen</option>
+                        <option value="Brig Gen">Brig Gen</option>
+                        <option value="Col">Col</option>
+                        <option value="Lt Col">Lt Col</option>
+                        <option value="Maj">Maj</option>
+                        <option value="Capt">Capt</option>
+                        <option value="Lt">Lt</option>
+                        <option value="2Lt">2Lt</option>
+                        <option value="AWO">AWO</option>
+                        <option value="MWO">MWO</option>
+                        <option value="WO">WO</option>
+                        <option value="SSgt">SSgt</option>
+                        <option value="Sgt">Sgt</option>
+                        <option value="Cpl">Cpl</option>
+                        <option value="LCpl">LCpl</option>
+                        <option value="Pte">Pte</option>
+                    </select>
+                    <select id="filter-unit">
+                        <option value="">All Units</option>
+                        <option value="HQ 4 Bde">HQ 4 Bde</option>
+                        <option value="4 Bde Gar">4 Bde Gar</option>
+                        <option value="521 Bde Sig">521 Bde Sig</option>
+                        <option value="4 MIR">4 MIR</option>
+                        <option value="4 BMC">4 BMC</option>
+                        <option value="1021 Bde WKSP">1021 Bde WKSP</option>
+                        <option value="4 BMG">4 BMG</option>
+                        <option value="721 ST Bn">721 ST Bn</option>
+                        <option value="4 BOS">4 BOS</option>
+                        <option value="4 Bde Prov Coy">4 Bde Prov Coy</option>
+                        <option value="4 Bde Edn">4 Bde Edn</option>
+                        <option value="4 Bde Fin">4 Bde Fin</option>
+                        <option value="4 Bde PT">4 Bde PT</option>
+                        <option value="4 Bde Band">4 Bde Band</option>
+                        <option value="4 Bde Chap RC">4 Bde Chap RC</option>
+                        <option value="4 Bde Chap P">4 Bde Chap P</option>
+                        <option value="4 Bde IA">4 Bde IA</option>
+                        <option value="4 Bde APR">4 Bde APR</option>
+                        <option value="4 Bde LS">4 Bde LS</option>
+                    </select>
+                </div>
+                <div class="table-container">
+                    <table id="personnel-table">
+                        <thead>
+                            <tr>
+                                <th>Army No.</th>
+                                <th>Rank</th>
+                                <th>Name</th>
+                                <th>Corps</th>
+                                <th>Unit</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data will be loaded via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="form-section" id="register-command">
+                <h2>Register Command</h2>
+                <form id="command-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="command-army-number">Army Number</label>
+                            <input type="text" id="command-army-number" name="command-army-number" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="command-rank">Rank</label>
+                            <select id="command-rank" name="command-rank" required>
+                                <option value="">Select Rank</option>
+                                <option value="Gen">Gen</option>
+                                <option value="Lt Gen">Lt Gen</option>
+                                <!-- Other rank options -->
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="command-name">Name</label>
+                            <input type="text" id="command-name" name="command-name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="command-passport">Passport Photograph</label>
+                            <input type="file" id="command-passport" name="command-passport" accept="image/*" required>
+                            <img id="command-passport-preview" class="passport-preview" style="display: none;">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="command-appointment">Appointment</label>
+                            <input type="text" id="command-appointment" name="command-appointment" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="command-appointment-date">Date of Appointment</label>
+                            <input type="date" id="command-appointment-date" name="command-appointment-date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="command-appointment-end">Date Appointment End</label>
+                            <input type="date" id="command-appointment-end" name="command-appointment-end">
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="command-biography">Biography</label>
+                            <textarea id="command-biography" name="command-biography" rows="5" required></textarea>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn">Register Command</button>
+                </form>
+            </div>
+
+            <div class="form-section" id="chronicle-command">
+                <h2>Chronicle of Command</h2>
+                <div class="table-container">
+                    <table id="command-table">
+                        <thead>
+                            <tr>
+                                <th>Army No.</th>
+                                <th>Rank</th>
+                                <th>Name</th>
+                                <th>Appointment</th>
+                                <th>From</th>
+                                <th>To</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data will be loaded via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025, 4 Brigade Nigerian Army. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

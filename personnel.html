@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 Brigade - Personnel Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .personnel-container {
+            display: flex;
+            min-height: calc(100vh - 150px);
+        }
+        
+        .sidebar {
+            width: 200px;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-right: 1px solid gold;
+        }
+        
+        .sidebar ul {
+            list-style-type: none;
+        }
+        
+        .sidebar li {
+            margin-bottom: 15px;
+        }
+        
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .sidebar a:hover {
+            background-color: rgba(255, 215, 0, 0.3);
+            color: gold;
+        }
+        
+        .sidebar a.active {
+            background-color: gold;
+            color: black;
+            font-weight: bold;
+        }
+        
+        .main-content {
+            flex-grow: 1;
+            padding: 30px;
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            background-color: rgba(0, 0, 139, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .profile-photo {
+            width: 150px;
+            height: 180px;
+            object-fit: cover;
+            border: 2px solid gold;
+            border-radius: 5px;
+            margin-right: 30px;
+        }
+        
+        .profile-info h2 {
+            color: gold;
+            margin-bottom: 10px;
+        }
+        
+        .profile-info p {
+            margin-bottom: 5px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .section h3 {
+            color: gold;
+            margin-bottom: 15px;
+            border-bottom: 1px solid gold;
+            padding-bottom: 5px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .info-item {
+            margin-bottom: 15px;
+        }
+        
+        .info-item label {
+            display: block;
+            color: gold;
+            margin-bottom: 5px;
+        }
+        
+        .info-item span {
+            display: block;
+            padding: 8px;
+            background-color: rgba(0, 0, 139, 0.3);
+            border-radius: 5px;
+        }
+        
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .btn {
+            background-color: gold;
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin-right: 10px;
+        }
+        
+        .btn:hover {
+            background-color: #ffd700;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid gold;
+        }
+        
+        th {
+            background-color: rgba(0, 0, 139, 0.7);
+            color: gold;
+        }
+        
+        tr:hover {
+            background-color: rgba(255, 215, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo left-logo"></div>
+            <img src="images/service-logo.png" alt="Service Logo" class="service-logo">
+            </div>
+
+        </div>
+        <h1>4 Brigade - Personnel Portal</h1>
+        </div>
+
+            <div class="logo left-logo"></div>
+            <img src="images/unit-logo.png" alt="Unit Logo" class="unit-logo">
+            </div>
+    </header>
+
+    <div class="personnel-container">
+        <div class="sidebar">
+            <ul>
+                <li><a href="#" class="nav-link active" data-section="profile">My Profile</a></li>
+                <li><a href="#" class="nav-link" id="logout">Logout</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div id="profile-section">
+                <div class="profile-header">
+                    <img id="profile-photo" class="profile-photo" src="" alt="Passport Photograph">
+                    <div class="profile-info">
+                        <h2 id="personnel-name"></h2>
+                        <p><strong>Rank:</strong> <span id="personnel-rank"></span></p>
+                        <p><strong>Army Number:</strong> <span id="personnel-army-number"></span></p>
+                        <p><strong>Corps:</strong> <span id="personnel-corps"></span></p>
+                        <p><strong>Current Unit:</strong> <span id="personnel-unit"></span></p>
+                        <p><strong>Current Deployment:</strong> <span id="personnel-deployment"></span></p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Personal Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Type of Enlistment</label>
+                            <span id="enlistment-type"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Course/Intake</label>
+                            <span id="course-intake"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Gender</label>
+                            <span id="gender"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Date of Birth</label>
+                            <span id="dob"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>National ID Number</label>
+                            <span id="nin"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Genotype</label>
+                            <span id="genotype"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Blood Group</label>
+                            <span id="blood-group"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Date of Enlistment</label>
+                            <span id="enlistment-date"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Date of Last Promotion</label>
+                            <span id="last-promotion-date"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Date TOS</label>
+                            <span id="tos-date"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Trade Classification</label>
+                            <span id="trade-classification"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Educational Qualification</label>
+                            <span id="education-qualification"></span>
+                        </div>
+                        <div class="info-item full-width">
+                            <label>Courses Attended</label>
+                            <div id="courses-attended"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Contact Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Phone Number</label>
+                            <span id="phone-number"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Marital Status</label>
+                            <span id="marital-status"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Religion</label>
+                            <span id="religion"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>State of Origin</label>
+                            <span id="state-origin"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Local Government Area</label>
+                            <span id="lga"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Next of Kin</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>First Next of Kin Name</label>
+                            <span id="first-nok-name"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>First Next of Kin Relationship</label>
+                            <span id="first-nok-relationship"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>First Next of Kin Phone Number</label>
+                            <span id="first-nok-phone"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Second Next of Kin Name</label>
+                            <span id="second-nok-name"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Second Next of Kin Relationship</label>
+                            <span id="second-nok-relationship"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Second Next of Kin Phone Number</label>
+                            <span id="second-nok-phone"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Service Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item full-width">
+                            <label>Last 3 Units Served</label>
+                            <span id="last-units"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>How Deployed</label>
+                            <span id="how-deployed"></span>
+                        </div>
+                        <div class="info-item full-width">
+                            <label>Operations Attended</label>
+                            <span id="operations-attended"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Deployment History</h3>
+                    <table id="deployment-history">
+                        <thead>
+                            <tr>
+                                <th>Unit</th>
+                                <th>Position</th>
+                                <th>From</th>
+                                <th>To</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data will be loaded via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="section">
+                    <h3>Leave/Passes History</h3>
+                    <table id="leave-history">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>From</th>
+                                <th>To</th>
+                                <th>Days</th>
+                                <th>Location</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data will be loaded via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="section">
+                    <button id="download-pdf" class="btn">Download My Record as PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025, 4 Brigade Nigerian Army. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/personnel.js"></script>
+</body>
+</html>
